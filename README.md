@@ -46,4 +46,4 @@
 
 **What was hard**
 - I wanted to do it in Linux with the CLI, but I did the landing zone setup in the console, since it is a wizard
-- The lab expected OUs from Lab 1, but mine did not exist anymore, so I created them again
+
