@@ -22,3 +22,28 @@
     - if there is a mistake it stays inside a certain account.
 
 ** I have struggled with long commands in linux, I created organization via commands on cli, however budgets directly on console since it was more easier visually to understand budgets on console. 
+
+## Lab 2: Control Tower Landing Zone & Account Factory (2026-12-07)
+
+**Region:** us-east-1 (Control Tower home Region) | **Cost:** cents per day
+
+**What I did**
+- Launched the AWS Control Tower landing zone from the console, it created the Log Archive and Audit accounts in the Security OU
+- Created the Workloads and Infrastructure OUs with the CLI and registered both in Control Tower
+- Gave my IAM user access to the Account Factory portfolio in Service Catalog
+- Created sonic-dev, sonic-staging and sonic-prod in the Workloads OU through Account Factory
+- Saved all account IDs and the Organization ID in ~/sonic-lab.env (not pushed to Git)
+- Signed in to the IAM Identity Center access portal and checked that all 6 accounts are there
+
+**Result**
+
+![Access portal](lab2-access-portal.png)
+
+**What I learned**
+- The Control Tower home Region cannot be changed, so the CLI Region has to match it (mine was set to eu-west-1, the landing zone is in us-east-1)
+- Account Factory can only create accounts in a registered OU, and your user must be added to the Account Factory portfolio first
+- Control Tower creates one Identity Center user and the same user gets access to all accounts
+
+**What was hard**
+- I wanted to do it in Linux with the CLI, but I did the landing zone setup in the console, since it is a wizard
+- The lab expected OUs from Lab 1, but mine did not exist anymore, so I created them again
