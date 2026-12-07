@@ -47,3 +47,36 @@
 **What was hard**
 - I wanted to do it in Linux with the CLI, but I did the landing zone setup in the console, since it is a wizard
 
+
+## Lab 3: First SCP - Region & Root-User Guardrails (2026-12-07)
+
+**Region:** us-east-1 | **Cost:** $0
+
+**What I did**
+- Tested in sonic-dev as AWSAdministratorAccess that I can work in any Region (VPC in Ireland, before the SCP)
+- Created the SCP sonic-workloads-region-root-guardrail with 2 statements: deny outside us-east-1 and deny root user
+- Attached it to the Workloads OU only (not the Root), FullAWSAccess stays attached
+- Tested again in sonic-dev: VPC in Ireland is denied, VPC in us-east-1 works, IAM still works
+
+**Result**
+
+![Ireland VPC dashboard errors](lab3-blocked-ireland.png)
+
+Policy file: [lab3-region-guardrail.json](lab3-region-guardrail.json)
+
+**What I learned**
+- An SCP does not give permissions, it sets a ceiling. An explicit deny in an SCP wins even over AdministratorAccess
+- Global services like IAM must be in the NotAction list, otherwise admins cannot manage roles
+- SCPs never apply to the management account, so workloads should stay out of it
+
+## Lab 3: First SCP - Region & Root-User Guardrails (2026-12-07)
+
+**Region:** us-east-1 | **Cost:** $0
+
+**What I did**
+- Created the SCP `sonic-workloads-region-root-guardrail` that denies all actions outside us-east-1 (except global services like IAM) and denies the root user
+- Attached it to the Workloads OU, so it applies to sonic-dev, sonic-staging and sonic-prod
+- Tested from sonic-dev: Ireland is blocked, us-east-1 works
+
+Policy file: [lab3-region-guardrail.json](lab3-region-guardrail.json)
+
